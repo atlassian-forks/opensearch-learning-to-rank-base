@@ -205,7 +205,7 @@ tasks.register('integTest', RestIntegTestTask) {
     classpath = sourceSets.javaRestTest.runtimeClasspath
 }
 
-testClusters.register("integTest") {
+testClusters.integTest {
   // adds LTR as a plugin to the OS build
   plugin(project.tasks.bundlePlugin.archiveFile)
 }
