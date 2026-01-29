@@ -197,14 +197,14 @@ validateNebulaPom.enabled = false
 loggerUsageCheck.enabled = false
 
 // Custom task for running integration tests
-tasks.register('integTest', RestIntegTestTask) {
+task integTest(type: RestIntegTestTask) {
     description = "Run integration tests from src/javaRestTest"
     // Specify the classpath for integration tests
     testClassesDirs = sourceSets.javaRestTest.output.classesDirs
     classpath = sourceSets.javaRestTest.runtimeClasspath
 }
 
-testClusters.register("integTest") {
+testClusters.integTest {
   // adds LTR as a plugin to the OS build
   plugin(project.tasks.bundlePlugin.archiveFile)
 }
